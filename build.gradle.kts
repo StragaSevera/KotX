@@ -2,8 +2,8 @@ import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsEnvSpec
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin
 
 plugins {
-    kotlin("multiplatform") version "2.4.10"
-    id("de.infix.testBalloon") version "1.1.0"
+    kotlin("multiplatform") version "2.4.21"
+    id("de.infix.testBalloon") version "1.2.0"
 }
 
 group = "ru.ought.kotx"
@@ -17,8 +17,8 @@ kotlin {
     }
     sourceSets {
         commonTest.dependencies {
-            implementation("de.infix.testBalloon:testBalloon-framework-core:1.1.0")
-            implementation("de.infix.testBalloon:testBalloon-integration-kotest-assertions:1.1.0")
+            implementation("de.infix.testBalloon:testBalloon-framework-core:1.2.0")
+            implementation("de.infix.testBalloon:testBalloon-integration-kotest-assertions:1.2.0")
         }
     }
 }
