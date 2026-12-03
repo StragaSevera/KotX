@@ -267,7 +267,7 @@ and semantics may change before the first stable release.
 
 ## Using the library
 
-To use a KotX release directly from GitHub, add the [Git Include settings plugin](https://melix.github.io/includegit-gradle-plugin/latest/index.html) to your application's `settings.gradle.kts`. Gradle fetches the tagged source and includes it as a composite build.
+To use the current KotX sources directly from GitHub, add the [Git Include settings plugin](https://melix.github.io/includegit-gradle-plugin/latest/index.html) to your application's `settings.gradle.kts`. Gradle fetches the `master` branch and includes it as a composite build.
 
 ```kotlin
 import me.champeau.gradle.igp.gitRepositories
@@ -278,9 +278,9 @@ plugins {
 
 gitRepositories {
     checkoutsDirectory.set(file(".gradle/kotx-sources"))
-    include("kotx-core") {
+    include("kotx") {
         uri.set("https://github.com/StragaSevera/KotX.git")
-        tag.set("v0.0.1")
+        branch.set("master")
     }
 }
 ```
@@ -289,7 +289,7 @@ For a Kotlin/JVM project, add the dependency in `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("ru.ought.kotx:core:0.0.1")
+    implementation("ru.ought.kotx:kotx:0.0.1")
 }
 ```
 
@@ -298,12 +298,12 @@ For a Kotlin Multiplatform project, add it to `commonMain`:
 ```kotlin
 kotlin {
     sourceSets.commonMain.dependencies {
-        implementation("ru.ought.kotx:core:0.0.1")
+        implementation("ru.ought.kotx:kotx:0.0.1")
     }
 }
 ```
 
-To use another release, change `tag` and the dependency version to match that release.
+This example follows `master`. If you pin a release instead, use the artifact name and version documented for that tag.
 
 ## Building and testing
 
